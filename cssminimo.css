@@ -193,7 +193,7 @@ fieldset.submit-buttons {
     border: var(--brd);
     align-items: center;
     justify-content: center;
-    background: var(--bckgr-1);
+    background: var(--bckg-1);
     border-radius: 3px;
     font-size: 12px;
     font-weight: 500;
@@ -210,7 +210,7 @@ fieldset.submit-buttons {
     border-radius: var(--brd-r-2);
     font-size: 12px;
     font-weight: 500;
-    color: var(--ccc-1);
+    color: var(--acc-1);
 }
 .pagination > span > strong {
     font-weight: 800;
@@ -289,7 +289,7 @@ h1.page-tit {
 }
 .panel > .inner > fieldset > dl {
     border: var(--brd);
-    background: var(--backg-2);
+    background: var(--bckg-2);
     font-size: .8rem;
     border-radius: var(--brd-r);
     width: 538px;
@@ -637,7 +637,7 @@ dl.codebox dt span {float:right;}
     padding: 0.5em 0.25em;
 text-align: center;}
 #chatbox{color:#888; font-family:Arial;font-size: 13px;}
-.chatbox-members{background: #141414;;height:240px;height:100%;}
+.chatbox-members{background: #141414;height:100%;}
 body.chatbox{background:#161616;font-family:Arial;}
 #chatbox_header{background: #101010;border-bottom: 1px solid #222;height: 29px;}
 #chatbox_footer{height: 25px; background: #111; border-top: 1px solid #222; color: #aaa; font-size: 12px;}
@@ -988,7 +988,7 @@ dl.descargalainformaciónycontenidoquehaspublicadoenesteforo dt {
     background: var(--bckg-3) !important;
     text-shadow: var(--txsh);
     font-weight: 800 !important;
-    color:var(--ctxt) !important;
+    color:var(--ctext) !important;
 }
 dl.descargalainformaciónycontenidoquehaspublicadoenesteforo dt label {
     font-weight: 800 !important;
