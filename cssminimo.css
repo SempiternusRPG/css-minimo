@@ -743,36 +743,7 @@ form[name="go_page"] tr td {
     padding: 10px;
 }
 
-.semp-pag {
-    font-size: 0;
-    display: flex;
-    gap: 4px;
-}
-
-.semp-pag > a {
-    font-size: .7rem;
-    text-transform: uppercase;
-    font-weight: 700;
-    text-shadow: var(--txsh);
-    letter-spacing: .5px;
-}
-
-.semp-pag > span > strong, .semp-pag > span > a {
-    padding: 5px 8px;
-    font-size: .7rem;
-    border-radius: 5px;
-    border: var(--brd);
-    box-sizing: border-box;
-    background: var(--bckg-3);
-    color: #fafafa;
-}
-
-.semp-pag > span > a {
-    background: var(--gr2);
-    color: #fafafa;
-    text-shadow: none;
-}
-
+.semp-pag{font-size:0;display:flex;align-items:center;gap:6px}.semp-pag>a{font-family:var(--fnt-text);font-size:.66rem;text-transform:uppercase;font-weight:800;letter-spacing:.5px;color:var(--ctext);text-shadow:var(--txsh);transition:color .2s ease}.semp-pag>a:hover{color:var(--acc-1)}body.day .semp-pag>a{color:#4a4a4a;text-shadow:none}.semp-pag>span{display:inline-flex;align-items:center;gap:4px}.semp-pag .page-sep{display:none!important}.semp-pag>span>strong,.semp-pag>span>a{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border:var(--brd);border-radius:999px;font-family:'Inter',sans-serif;font-size:.64rem;font-weight:700;text-shadow:none;transition:background .2s ease,color .2s ease,border-color .2s ease}.semp-pag>span>a{background:var(--bckg-1);color:var(--ctext)}body.day .semp-pag>span>a{color:#4a4a4a}.semp-pag>span>strong,.semp-pag>span>a:hover{background:var(--grd);color:#fafafa;border-color:var(--acc-1)}
 .semp-path > a {
     font-size: .65rem;
     text-shadow: var(--txsh);
