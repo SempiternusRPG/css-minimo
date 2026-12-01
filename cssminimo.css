@@ -851,22 +851,42 @@ div#page-footer .navbar {
   color: var(--gr2);
 }
 
-.semp-f-pagination a {
-  background: var(--bckg-1) !important;
-  color: var(--acc-1) !important;
-  padding: 2px 1px !important;
-  border-radius: 10px !important;
-  font-weight: 800 !important;
-  text-shadow: var(--txsh);
-  margin: 0 !important;
+.semp-f-pagination {
+  flex-shrink: 0;
 }
 .semp-f-pagination > strong > span {
   display: flex;
+  align-items: center;
   gap: 3px;
   margin: 0 !important;
+  font-size: .65rem;
+  color: var(--ctext);
 }
 .semp-f-pagination > strong {
   margin: 0;
+}
+.semp-f-pagination a {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px !important;
+  margin: 0 !important;
+  background: var(--bckg-1) !important;
+  border: var(--brd) !important;
+  border-radius: 999px !important;
+  color: var(--ctext) !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: .6rem !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+.semp-f-pagination a:hover {
+  background: var(--grd) !important;
+  color: #fafafa !important;
+  border-color: var(--acc-1) !important;
 }
 div#cp-main .panel label {
     font-weight: 500;
