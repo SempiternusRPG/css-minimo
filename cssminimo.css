@@ -595,6 +595,19 @@ blockquote > div,
   text-align: justify;
 }
 
+/* Citas anidadas (nivel 2 y nivel 3) */
+blockquote blockquote > div {
+  max-width: 100%;
+  margin: 10px 0 !important;
+  background: hsl(from var(--bckg-3) h s l / .48) !important;
+  border-left: 2px solid hsl(from var(--accent) h s l / .8) !important;
+}
+
+blockquote blockquote blockquote > div {
+  background: hsl(from var(--bckg-2) h s l / .45) !important;
+  border-left: 2px solid var(--accent) !important;
+}
+
 blockquote > div > cite,
 .codebox.hidecode dd::before {
   display: block;
