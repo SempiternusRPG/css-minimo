@@ -565,70 +565,156 @@ input:focus-visible {
 .panel > .inner > fieldset > dl > dt, fieldset dl:hover dt label {
     color: #fafafa!important;
 }
-blockquote > div > cite {
-    align-items: center;
-    display: flex;
-    font-size: 10px;
-    font-weight: 800;
-    height: 30px;
-    justify-content: flex-start;
-    text-transform: uppercase;
-    border-bottom: var(--brd);
-    background: hsl(from var(--bckg-3) h s l /.5);
-    color: var(--accent);
-    margin: -10px -10px 10px;
-    padding-left: 20px;
-    font-size: .7rem;
-    text-shadow: var(--txsh);
-}
-blockquote > div {
-    background: var(--bckg-2);
-    border: var(--brd);
-    padding: 10px;
-    position: relative;
-    margin: 5px 10px;
-    border-radius: var(--brd-r-2);
-    overflow: hidden;
-}
-dl.codebox dt {
-    border-bottom: var(--brd);
-    color: var(--accent);
-    display: block;
-    font-size: .7rem;
-    margin-bottom: 3px;
-    padding: 8px 20px;
-    background: hsl(from var(--bckg-3) h s l /.5);
-    font-weight: 700;
-    text-shadow: var(--txsh);
-}
-dl.codebox {
-    border: var(--brd);
-    font-size: .7rem;
-    padding: 0px;
-    margin:10px;
-    background: var(--bckg-2);
-    border-radius: var(--brd-r-2);
-    overflow: hidden;
-}
-dl.codebox code {
-    display: block;
-    font-size: 12px;
-    padding: 5px 20px;
-}
+/* =========================================
+   Cita spoiler etc
+   ========================================= */
+blockquote > div,
+dl.codebox,
+.spoiler_content,
 .spoiler_content.hidden {
-    display: block;
-    padding: 10px 20px;
+  margin: 16px auto;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
 }
-.codebox.hidecode dt {
-    height: 0;
-    padding:0;
-    overflow: hidden;
-}
+
+blockquote > div,
 .codebox.hidecode dd {
-    padding: 10px;
-    color: var(--color-1);
+  display: block;
+  max-width: 85%;
+  margin: 0 auto !important;
+  padding: 10px 16px !important;
+  border-left: 2px solid hsl(from var(--accent) h s l / .55) !important;
+  background: hsl(from var(--bckg-2) h s l / .22) !important;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  line-height: 155%;
+  color: var(--ctext);
+  text-align: justify;
 }
-dl.codebox dt span {float:right;}
+
+blockquote > div > cite,
+.codebox.hidecode dd::before {
+  display: block;
+  height: auto;
+  margin: 0 0 6px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: .85;
+  text-shadow: none !important;
+}
+
+.codebox.hidecode dd::before {
+  content: "HIDE";
+}
+
+dl.codebox {
+  max-width: 85%;
+}
+
+dl.codebox dt,
+.spoiler_title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 auto 8px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  font-family: 'Inter', sans-serif;
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent);
+  opacity: .85;
+  text-shadow: none !important;
+  cursor: pointer;
+}
+
+.spoiler_title,
+dl.codebox.spoiler dt {
+  min-width: 200px;
+  padding: 0 16px 6px !important;
+  border-bottom: 1px solid hsl(from var(--accent) h s l / .45) !important;
+}
+
+dl.codebox dt span,
+dl.codebox dt a {
+  float: none !important;
+  margin: 0 !important;
+  padding: 1px 8px;
+  background: transparent;
+  border: 1px solid hsl(from var(--accent) h s l / .4);
+  border-radius: 999px;
+  font-size: .55rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--ctext) !important;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+dl.codebox dt span:hover,
+dl.codebox dt a:hover {
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+dl.codebox dd {
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+dl.codebox code {
+  display: block;
+  padding: 10px 16px !important;
+  max-height: 220px;
+  overflow: auto;
+  background: hsl(from var(--bckg-2) h s l / .22);
+  border-left: 2px solid hsl(from var(--accent) h s l / .55);
+  border-radius: 0;
+  font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
+  font-size: .73rem;
+  line-height: 155%;
+  color: var(--ctext);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.spoiler_content,
+.spoiler_content.hidden {
+  display: block;
+  max-width: 85%;
+  margin: 0 auto !important;
+  padding: 6px 12px !important;
+  font-family: 'Inter', sans-serif;
+  font-size: .78rem;
+  line-height: 155%;
+  color: var(--ctext);
+  text-align: justify;
+}
+
+.codebox.hidecode dt {
+  height: 0 !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  overflow: hidden;
+}
 /* chatbox */
 #chatbox_channels .member-title, #chatbox_members .member-title {
     background-image: none;
