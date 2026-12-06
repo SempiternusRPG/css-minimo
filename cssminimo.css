@@ -696,13 +696,13 @@ dl.codebox code {
   padding: 10px 16px !important;
   max-height: 220px;
   overflow: auto;
-  background: hsl(from var(--bckg-2) h s l / .22);
+  background: var(--bckg-2) !important;
   border-left: 2px solid hsl(from var(--accent) h s l / .55);
-  border-radius: 0;
+  border-radius: 4px;
   font-family: 'JetBrains Mono', 'Fira Code', Consolas, monospace;
   font-size: .73rem;
   line-height: 155%;
-  color: var(--ctext);
+  color: var(--ctext) !important;
   white-space: pre-wrap;
   word-break: break-word;
 }
