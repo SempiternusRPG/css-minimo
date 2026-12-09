@@ -141,7 +141,7 @@ form[name="post"] fieldset.fields1 input[type="text"],
 form[name="post"] input.inputbox,
 form[name="post"] input[name="subject"],
 #posting input[name="subject"],
-input#subject { flex: 1 1 280px; width: 100% !important; margin: 0 !important; padding: 9px 14px !important; background: var(--bckg-1) !important; background-color: var(--bckg-1) !important; color: var(--ctext) !important; -webkit-text-fill-color: var(--ctext) !important; border: var(--brd) !important; border-radius: var(--brd-r-2) !important; box-shadow: none !important; font-family: var(--fnt-text) !important; font-size: .84rem !important; font-weight: 600 !important; box-sizing: border-box; transition: border-color .18s ease; }
+input#subject { flex: 1 1 280px; width: 100% !important; margin: 0 !important; padding: 9px 14px !important; background: var(--bckg-1) !important; background-color: var(--bckg-1) !important; color: var(--ctext) !important; -webkit-text-fill-color: var(--ctext) !important; border: var(--brd) !important; border-radius: var(--brd-r-2) !important; font-family: var(--fnt-text) !important; font-size: .84rem !important; font-weight: 600 !important; box-sizing: border-box; transition: border-color .18s ease; }
 form[name="post"] fieldset.fields1 input[type="text"]:focus,
 form[name="post"] input[name="subject"]:focus,
 #posting input[name="subject"]:focus,
