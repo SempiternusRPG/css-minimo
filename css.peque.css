@@ -254,6 +254,9 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
 /* =========================================
    4. EDITOR DE TEXTO (SCEDITOR) Y RESPUESTA RÁPIDA
    ========================================= */
+/* =========================================
+4. EDITOR DE TEXTO (SCEDITOR) Y RESPUESTA RÁPIDA
+   ========================================= */
 /* --- Contenedor principal (Respuesta rápida y Publicar respuesta) --- */
 .cajon-respuesta,
 form[name="post"] .panel,
@@ -290,7 +293,7 @@ form[name="post"] .panel > .inner > h3,
     text-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
 }
 
-/* --- Bloque de "Título del mensaje" (Publicar respuesta / Nuevo tema) --- */
+/* --- Bloque de "Título del mensaje" (limpio, sin hover raro ni fondo blanco) --- */
 form[name="post"] fieldset.fields1,
 #posting fieldset.fields1 {
     display: flex;
@@ -313,24 +316,30 @@ form[name="post"] fieldset.fields1 dl,
     width: 100% !important;
 }
 form[name="post"] fieldset.fields1 dt,
-#posting fieldset.fields1 dt {
+#posting fieldset.fields1 dt,
+form[name="post"] fieldset.fields1 dl:hover dt,
+#posting fieldset.fields1 dl:hover dt {
     width: auto !important;
-    min-width: 145px;
+    min-width: 130px;
     height: auto !important;
     margin: 0 !important;
-    padding: 6px 14px !important;
-    background: var(--bckg-1) !important;
-    border: var(--brd) !important;
-    border-left: 3px solid var(--acc-1) !important;
-    border-radius: var(--brd-r-2) !important;
+    padding: 0 6px !important;
+    background: transparent !important;
+    border: 0 !important;
     float: none !important;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 form[name="post"] fieldset.fields1 dt label,
-#posting fieldset.fields1 dt label {
-    color: var(--acc-1) !important;
+#posting fieldset.fields1 dt label,
+form[name="post"] fieldset.fields1 dl:hover dt label,
+#posting fieldset.fields1 dl:hover dt label {
+    background: transparent !important;
+    border: 0 !important;
+    padding: 0 !important;
+    color: var(--ctext) !important;
+    opacity: .8;
     font-family: 'Inter', sans-serif !important;
     font-size: .64rem !important;
     font-weight: 800 !important;
@@ -347,7 +356,8 @@ form[name="post"] fieldset.fields1 dd,
     margin: 0 !important;
     padding: 0 !important;
 }
-/* Input del título (sin fondo blanco que encandile) */
+/* Input del título oscuro */
+form[name="post"] fieldset.fields1 input[type="text"],
 form[name="post"] input[name="subject"],
 #posting input[name="subject"],
 input#subject {
@@ -356,15 +366,18 @@ input#subject {
     margin: 0 !important;
     padding: 9px 14px !important;
     background: var(--bckg-1) !important;
+    background-color: var(--bckg-1) !important;
     color: var(--ctext) !important;
     border: var(--brd) !important;
     border-radius: var(--brd-r-2) !important;
+    box-shadow: none !important;
     font-family: var(--fnt-text) !important;
     font-size: .84rem !important;
     font-weight: 600 !important;
     box-sizing: border-box;
     transition: border-color .18s ease;
 }
+form[name="post"] fieldset.fields1 input[type="text"]:focus,
 form[name="post"] input[name="subject"]:focus,
 #posting input[name="subject"]:focus,
 input#subject:focus {
@@ -418,7 +431,7 @@ form[name="post"] .sceditor-container,
     border-color: hsl(from var(--acc-1) h s l / .55) !important;
 }
 
-/* --- Barra de herramientas y botones (arregla íconos ocultos) --- */
+/* --- Barra de herramientas y botones (sin bordes rojo/verde en hover) --- */
 .sceditor-toolbar,
 form[name="post"] .sceditor-toolbar,
 #posting .sceditor-toolbar {
@@ -457,6 +470,7 @@ form[name="post"] .sceditor-toolbar,
     color: var(--acc-1);
     border: var(--brd) !important;
     background: var(--bckg-2) !important;
+    background-clip: padding-box !important;
     border-radius: 7px;
     box-sizing: border-box;
     transition: background .16s ease, transform .16s ease, border-color .16s ease, box-shadow .16s ease;
@@ -469,7 +483,7 @@ form[name="post"] .sceditor-toolbar,
     font-size: .76rem !important;
     transition: color .16s ease;
 }
-/* Íconos por sprite nativo (<div>) que quedaban invisibles en modo oscuro */
+/* Íconos por sprite nativo (<div>) */
 .sceditor-container .sceditor-button > div {
     display: block !important;
     width: 16px !important;
@@ -484,17 +498,29 @@ body.day .sceditor-container .sceditor-button > div {
     filter: none;
     opacity: .8;
 }
-/* Botón "Más/menos botones" bien visible */
-.sceditor-container .sceditor-button-more,
-.sceditor-container a[title*="Más/menos"],
-.sceditor-container a[title*="botones"] {
-    position: relative;
+/* Botón "Más/Menos botones" con ícono "+" visible */
+.sceditor-container .sceditor-button-more > div {
+    display: none !important;
+}
+.sceditor-container .sceditor-button-more::after {
+    content: "+";
+    font-family: 'Inter', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1;
+    color: var(--acc-1);
+    transition: color .16s ease;
+}
+.sceditor-container .sceditor-button-more.active::after,
+.sceditor-container .sceditor-button-more:hover::after {
+    color: #fafafa;
 }
 .sceditor-button.active,
 .sceditor-button:active,
 .sceditor-button:hover {
     background: var(--grd) !important;
-    border-color: transparent !important;
+    background-clip: padding-box !important;
+    border: var(--brd) !important;
     transform: translateY(-1px);
     box-shadow: 0 3px 8px rgba(0, 0, 0, .25) !important;
 }
@@ -552,7 +578,7 @@ form[name="post"] .sceditor-container textarea,
     font-weight: 700 !important;
 }
 
-/* --- Pie de botones (Previsualizar / Enviar) proporcionados, NO estirados --- */
+/* --- Pie de botones (Previsualizar / Enviar) proporcionados --- */
 .cajon-respuesta form#quick_reply > div:nth-child(2),
 form[name="post"] fieldset.submit-buttons,
 #posting fieldset.submit-buttons {
@@ -614,8 +640,8 @@ form[name="post"] fieldset.submit-buttons input.button2:hover,
 form[name="post"] fieldset.submit-buttons input.button1,
 #posting fieldset.submit-buttons input.button1 {
     background: var(--grd) !important;
+    background-clip: padding-box !important;
     color: #fafafa !important;
-    border-color: transparent !important;
     text-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
 }
 .cajon-respuesta form#quick_reply > div:nth-child(2) input[name="post"]:hover,
