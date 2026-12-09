@@ -329,11 +329,25 @@ form[name="post"] .sceditor-toolbar,
 }
 
 .sceditor-container .sceditor-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-indent: 0px !important;
+    color: var(--acc-1);
     margin: 0 2px;
+    padding: 5px;
     border: var(--brd) !important;
     background: var(--bckg-2) !important;
-    border-radius: var(--brd-r-2);
+    border-radius: 8px;
     transition: background .16s ease, transform .16s ease, border-color .16s ease;
+}
+
+.sceditor-container .sceditor-button > i {
+    display: block;
+    color: var(--acc-1) !important;
+    text-shadow: var(--txsh);
+    font-size: .78rem !important;
+    transition: .2s all ease-in;
 }
 
 .sceditor-button.active,
@@ -345,6 +359,12 @@ form[name="post"] .sceditor-toolbar,
     transform: translateY(-1px);
 }
 
+.sceditor-button.active > i,
+.sceditor-button:active > i,
+.sceditor-button:hover > i {
+    color: #fafafa !important;
+    text-shadow: none;
+}
 .sceditor-group > a:hover i {
     color: #fafafa !important;
     text-shadow: none;
