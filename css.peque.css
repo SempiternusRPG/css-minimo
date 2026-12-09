@@ -323,3 +323,43 @@ div.sceditor-dropdown input:focus { background: var(--bckg-2); color: var(--acc-
 #cp-main .panel .inner .right-box { border: var(--brd); display: block; width: 100%; float: none; padding: 5px 20px; box-sizing: border-box; margin: 0; border-radius: var(--brd-r); background: var(--bckg-1); text-transform: uppercase; font-size: .65rem; font-weight: 800; text-shadow: var(--txsh); }
 #cp-main .panel .inner .right-box a { font-weight: 800; font-size: .7rem; }
 .contentTime { display: inline-block; font-size: .7rem; font-family: var(--fnt-text); letter-spacing: 0; text-transform: uppercase; font-weight: 800; text-shadow: var(--txsh); }
+/* =========================================
+   Editor completo: Publicar respuesta / Previsualizar
+   ========================================= */
+form[name="post"] .sceditor-container,
+#posting .sceditor-container,
+.sceditor-container {
+  border: var(--brd) !important;
+  border-radius: var(--brd-r-2) !important;
+  background: var(--bckg-2) !important;
+  overflow: hidden;
+}
+
+form[name="post"] .sceditor-toolbar,
+#posting .sceditor-toolbar {
+  background: var(--bckg-1) !important;
+  border-bottom: var(--brd) !important;
+  padding: 12px 16px !important;
+}
+
+form[name="post"] .sceditor-container iframe,
+form[name="post"] .sceditor-container textarea,
+#posting .sceditor-container iframe,
+#posting .sceditor-container textarea,
+textarea#text_editor_textarea {
+  background: var(--bckg-2) !important;
+  color: var(--ctext) !important;
+  font-family: var(--fnt-text) !important;
+}
+
+/* Botones inferiores de Previsualizar / Enviar */
+form[name="post"] input.button1,
+form[name="post"] input.button2,
+#posting input.button1,
+#posting input.button2 {
+  background: var(--grd) !important;
+  color: #fafafa !important;
+  border: var(--brd) !important;
+  border-radius: var(--brd-r-2) !important;
+  text-shadow: none !important;
+}
