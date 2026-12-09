@@ -256,192 +256,220 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
    ========================================= */
 /* Contenedor principal de Respuesta Rápida */
 .cajon-respuesta {
+    margin-top: 24px;
     border: var(--brd);
+    border-bottom: 3px solid hsl(from var(--acc-1) h s l / .55);
     border-radius: var(--brd-r);
-    background: var(--bckg-1);
+    background: hsl(from var(--bckg-1) h s l / .82);
+    backdrop-filter: blur(8px);
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .24);
 }
-
-.cajon-respuesta > br {
-    display: none;
-}
-
+.cajon-respuesta > br { display: none; }
 .cajon-respuesta .h3 {
     margin: 0;
     padding: 11px 20px;
     border-bottom: var(--brd);
     background: var(--grd);
     color: #fafafa;
-    font-family: var(--fnt-text);
-    font-size: .72rem;
+    font-family: 'Inter', sans-serif;
+    font-size: .7rem;
     font-weight: 800;
-    letter-spacing: .8px;
+    font-style: italic;
+    letter-spacing: 1px;
     text-transform: uppercase;
-    text-shadow: none;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25);
 }
-
 .cajon-respuesta form#quick_reply {
     padding: 16px 18px 0;
     box-sizing: border-box;
 }
-
 .cajon-respuesta form#quick_reply #textarea_content {
     width: 100% !important;
     margin: 0 !important;
     box-sizing: border-box;
 }
 
-/* Contenedor del editor (Respuesta rápida y Publicar respuesta) */
-.sceditor-container.ltr.sourceMode {
-    width: 99.5% !important;
-}
-
+/* Contenedor del editor (mismo ancho en ambos modos + brillo sutil al escribir) */
 .sceditor-container,
+.sceditor-container.ltr.sourceMode,
 .cajon-respuesta form#quick_reply .sceditor-container,
 form[name="post"] .sceditor-container,
 #posting .sceditor-container {
     width: 100% !important;
+    height: auto !important;
     box-sizing: border-box;
     border: var(--brd) !important;
     border-radius: var(--brd-r-2) !important;
     background: var(--bckg-2) !important;
+    color: var(--ctext);
     overflow: hidden;
+    transition: border-color .2s ease;
+}
+.sceditor-container:focus-within {
+    border-color: hsl(from var(--acc-1) h s l / .55) !important;
 }
 
-/* Barra de herramientas sin pisar fuentes/sprites de íconos */
+/* Barra de herramientas con separadores suaves y botones uniformes */
 .sceditor-toolbar,
 form[name="post"] .sceditor-toolbar,
 #posting .sceditor-toolbar {
-    padding: 12px 18px !important;
-    background: var(--bckg-1) !important;
+    padding: 10px 16px !important;
+    background: hsl(from var(--bckg-1) h s l / .92) !important;
     border-bottom: var(--brd) !important;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 6px;
 }
-
 .sceditor-group {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 3px;
+    margin: 0 !important;
+    padding: 0 8px 0 0 !important;
     background: transparent !important;
-    border-bottom: 0 !important;
+    border: 0 !important;
+    border-right: 1px solid hsl(from var(--ctext) h s l / .1) !important;
 }
-
+.sceditor-group:last-child {
+    padding-right: 0 !important;
+    border-right: 0 !important;
+}
 .sceditor-container .sceditor-button {
     display: flex;
     align-items: center;
     justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin: 0;
     text-indent: 0px !important;
     color: var(--acc-1);
-    margin: 0 2px;
-    padding: 5px;
     border: var(--brd) !important;
     background: var(--bckg-2) !important;
-    border-radius: 8px;
-    transition: background .16s ease, transform .16s ease, border-color .16s ease;
+    border-radius: 7px;
+    box-sizing: border-box;
+    transition: background .16s ease, transform .16s ease, border-color .16s ease, box-shadow .16s ease;
 }
-
 .sceditor-container .sceditor-button > i {
     display: block;
     color: var(--acc-1) !important;
     text-shadow: var(--txsh);
-    font-size: .78rem !important;
-    transition: .2s all ease-in;
+    font-size: .76rem !important;
+    transition: color .16s ease;
 }
-
 .sceditor-button.active,
 .sceditor-button:active,
 .sceditor-button:hover {
-    box-shadow: none !important;
     background: var(--grd) !important;
-    border-color: var(--acc-1) !important;
+    border-color: transparent !important;
     transform: translateY(-1px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .25) !important;
 }
-
 .sceditor-button.active > i,
 .sceditor-button:active > i,
 .sceditor-button:hover > i {
     color: #fafafa !important;
     text-shadow: none;
 }
-.sceditor-group > a:hover i {
-    color: #fafafa !important;
-    text-shadow: none;
-}
 
-/* Área de escritura */
+/* Área de escritura: MISMO tamaño exacto en modo visual (iframe) y código (textarea) */
 .sceditor-container iframe,
 .sceditor-container textarea,
-form[name="post"] .sceditor-container iframe,
-form[name="post"] .sceditor-container textarea,
-#posting .sceditor-container iframe,
-#posting .sceditor-container textarea,
 textarea#text_editor_textarea {
+    width: 100% !important;
+    box-sizing: border-box !important;
     background: var(--bckg-2) !important;
     color: var(--ctext) !important;
     font-family: var(--fnt-text) !important;
+    font-size: .85rem !important;
+    line-height: 1.55 !important;
+    margin: 0 !important;
 }
-
-.cajon-respuesta form#quick_reply #textarea_content textarea {
-    width: 100% !important;
-    min-height: 220px;
+.cajon-respuesta .sceditor-container iframe,
+.cajon-respuesta .sceditor-container textarea {
+    height: 230px !important;
+    min-height: 230px !important;
     padding: 14px !important;
-    box-sizing: border-box;
-    font-size: .85rem;
-    line-height: 1.55;
-    color: var(--ctext);
-    background: var(--bckg-2);
-    resize: vertical;
+}
+form[name="post"] .sceditor-container iframe,
+form[name="post"] .sceditor-container textarea,
+#posting .sceditor-container iframe,
+#posting .sceditor-container textarea {
+    height: 300px !important;
+    min-height: 300px !important;
+    padding: 16px !important;
 }
 
-/* Pie de acciones en Respuesta Rápida */
+/* Pie de acciones en Respuesta Rápida (jerarquía entre Previsualización y Enviar) */
 .cajon-respuesta form#quick_reply > div:nth-child(2) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 10px;
+    gap: 8px;
     margin: 16px -18px 0 !important;
     padding: 12px 18px !important;
     height: auto !important;
-    background: var(--bckg-2) !important;
+    background: hsl(from var(--bckg-2) h s l / .65) !important;
     border-top: var(--brd) !important;
 }
-
-.cajon-respuesta form#quick_reply > div:nth-child(2) input {
-    margin: 0 !important;
-    cursor: pointer;
-    border-radius: var(--brd-r-2) !important;
-    transition: transform .15s ease, filter .15s ease;
-}
-
-.cajon-respuesta form#quick_reply > div:nth-child(2) input:hover {
-    transform: translateY(-1px);
-    filter: brightness(1.08);
-}
-
-/* Botones de Previsualizar / Enviar en el editor completo */
+.cajon-respuesta form#quick_reply > div:nth-child(2) input,
 form[name="post"] input.button1,
 form[name="post"] input.button2,
 #posting input.button1,
 #posting input.button2 {
+    margin: 0 !important;
+    padding: 7px 18px !important;
+    border: var(--brd) !important;
+    border-radius: 999px !important;
+    font-family: 'Inter', sans-serif !important;
+    font-size: .64rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .8px !important;
+    text-transform: uppercase !important;
+    cursor: pointer;
+    transition: transform .16s ease, filter .16s ease, border-color .16s ease, color .16s ease;
+}
+.cajon-respuesta form#quick_reply > div:nth-child(2) input[name="preview"],
+form[name="post"] input.button2,
+#posting input.button2 {
+    background: var(--bckg-1) !important;
+    color: var(--ctext) !important;
+    text-shadow: none !important;
+}
+.cajon-respuesta form#quick_reply > div:nth-child(2) input[name="preview"]:hover,
+form[name="post"] input.button2:hover,
+#posting input.button2:hover {
+    border-color: var(--acc-1) !important;
+    color: var(--acc-1) !important;
+    transform: translateY(-1px);
+}
+.cajon-respuesta form#quick_reply > div:nth-child(2) input[name="post"],
+form[name="post"] input.button1,
+#posting input.button1 {
     background: var(--grd) !important;
     color: #fafafa !important;
-    border: var(--brd) !important;
-    border-radius: var(--brd-r-2) !important;
-    text-shadow: none !important;
-    cursor: pointer;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .25) !important;
+}
+.cajon-respuesta form#quick_reply > div:nth-child(2) input[name="post"]:hover,
+form[name="post"] input.button1:hover,
+#posting input.button1:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.08);
 }
 
 /* Desplegables, emoticonos y menciones */
 .sceditor-dropdown {
-    background: var(--bckg-3) !important;
+    background: hsl(from var(--bckg-3) h s l / .94) !important;
+    backdrop-filter: blur(8px);
     border: var(--brd) !important;
     color: var(--acc-1) !important;
     border-radius: var(--brd-r-2) !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .35) !important;
 }
-
 div.sceditor-dropdown a,
 div.sceditor-dropdown a:link {
     color: var(--acc-1) !important;
@@ -452,14 +480,13 @@ div.sceditor-dropdown a:link {
     box-sizing: border-box;
     font-size: .7rem;
     font-family: var(--fnt-text);
+    transition: background .16s ease, color .16s ease;
 }
-
 div.sceditor-dropdown a:hover,
 div.sceditor-dropdown a:hover:link {
     background: var(--grd) !important;
     color: #fafafa !important;
 }
-
 div.sceditor-dropdown label {
     color: var(--acc-1);
     text-transform: uppercase;
@@ -467,7 +494,6 @@ div.sceditor-dropdown label {
     font-weight: 800;
     font-style: italic;
 }
-
 div.sceditor-dropdown input:focus,
 div.sceditor-dropdown textarea:focus {
     background: var(--bckg-2);
@@ -478,12 +504,10 @@ div.sceditor-dropdown textarea:focus {
     text-transform: uppercase;
     font-weight: 800;
 }
-
 div.sceditor-dropdown .button:hover {
     background: var(--bckg-2);
     color: var(--acc-1);
 }
-
 body#sce_smilies_body {
     background: var(--bckg-2) !important;
     width: fit-content;
@@ -505,15 +529,13 @@ p.sceditor-mention-user {
     font-weight: 700;
     transition: background .18s ease, color .18s ease;
 }
-
 .sceditor-mention-user img {
-    background: var(--bck-2);
+    background: var(--bckg-2);
     border: var(--brd);
     border-radius: var(--brd-r-2);
     height: 25px;
     width: 25px;
 }
-
 .sceditor-mention-user:hover {
     background: var(--grd);
     color: #fafafa;
