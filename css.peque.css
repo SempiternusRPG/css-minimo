@@ -254,16 +254,19 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
 /* =========================================
    4. EDITOR DE TEXTO (SCEDITOR) Y RESPUESTA RÁPIDA
    ========================================= */
+/* Contenedor principal de Respuesta Rápida */
 .cajon-respuesta {
     border: var(--brd);
     border-radius: var(--brd-r);
     background: var(--bckg-1);
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, .26);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .28);
 }
+
 .cajon-respuesta > br {
     display: none;
 }
+
 .cajon-respuesta .h3 {
     margin: 0;
     padding: 11px 20px;
@@ -277,34 +280,40 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
     text-transform: uppercase;
     text-shadow: none;
 }
+
 .cajon-respuesta form#quick_reply {
     padding: 16px 18px 0;
     box-sizing: border-box;
 }
+
 .cajon-respuesta form#quick_reply #textarea_content {
     width: 100% !important;
     margin: 0 !important;
     box-sizing: border-box;
 }
 
-/* Contenedor del editor integrado sin pisar íconos */
+/* Contenedor del editor (Respuesta rápida y Publicar respuesta) */
 .sceditor-container.ltr.sourceMode {
     width: 99.5% !important;
-    background: var(--bckg-2);
-    border: var(--brd) !important;
-    color: var(--ctext);
-    border-radius: var(--brd-r);
-    overflow: hidden;
 }
-.cajon-respuesta form#quick_reply .sceditor-container {
+
+.sceditor-container,
+.cajon-respuesta form#quick_reply .sceditor-container,
+form[name="post"] .sceditor-container,
+#posting .sceditor-container {
     width: 100% !important;
     box-sizing: border-box;
     border: var(--brd) !important;
     border-radius: var(--brd-r-2) !important;
+    background: var(--bckg-2) !important;
     overflow: hidden;
 }
-.sceditor-toolbar {
-    padding: 14px 24px !important;
+
+/* Barra de herramientas sin pisar fuentes/sprites de íconos */
+.sceditor-toolbar,
+form[name="post"] .sceditor-toolbar,
+#posting .sceditor-toolbar {
+    padding: 12px 18px !important;
     background: var(--bckg-1) !important;
     border-bottom: var(--brd) !important;
     display: flex;
@@ -313,41 +322,50 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
     justify-content: center;
     gap: 4px;
 }
+
 .sceditor-group {
     background: transparent !important;
-    border-bottom: 0px !important;
+    border-bottom: 0 !important;
 }
+
 .sceditor-container .sceditor-button {
     margin: 0 2px;
     border: var(--brd) !important;
     background: var(--bckg-2) !important;
     border-radius: var(--brd-r-2);
-    transition: background .18s ease, transform .18s ease, border-color .18s ease;
+    transition: background .16s ease, transform .16s ease, border-color .16s ease;
 }
+
 .sceditor-button.active,
 .sceditor-button:active,
 .sceditor-button:hover {
     box-shadow: none !important;
     background: var(--grd) !important;
+    border-color: var(--acc-1) !important;
     transform: translateY(-1px);
 }
-.sceditor-group i {
-    display: block;
-    transition: .2s all ease-in;
-}
+
 .sceditor-group > a:hover i {
     color: #fafafa !important;
     text-shadow: none;
 }
+
+/* Área de escritura */
 .sceditor-container iframe,
-.sceditor-container textarea {
+.sceditor-container textarea,
+form[name="post"] .sceditor-container iframe,
+form[name="post"] .sceditor-container textarea,
+#posting .sceditor-container iframe,
+#posting .sceditor-container textarea,
+textarea#text_editor_textarea {
     background: var(--bckg-2) !important;
     color: var(--ctext) !important;
     font-family: var(--fnt-text) !important;
 }
+
 .cajon-respuesta form#quick_reply #textarea_content textarea {
     width: 100% !important;
-    min-height: 230px;
+    min-height: 220px;
     padding: 14px !important;
     box-sizing: border-box;
     font-size: .85rem;
@@ -357,7 +375,7 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
     resize: vertical;
 }
 
-/* Pie de acciones (Previsualización / Enviar) */
+/* Pie de acciones en Respuesta Rápida */
 .cajon-respuesta form#quick_reply > div:nth-child(2) {
     display: flex;
     flex-wrap: wrap;
@@ -370,24 +388,40 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
     background: var(--bckg-2) !important;
     border-top: var(--brd) !important;
 }
+
 .cajon-respuesta form#quick_reply > div:nth-child(2) input {
     margin: 0 !important;
     cursor: pointer;
     border-radius: var(--brd-r-2) !important;
     transition: transform .15s ease, filter .15s ease;
 }
+
 .cajon-respuesta form#quick_reply > div:nth-child(2) input:hover {
     transform: translateY(-1px);
     filter: brightness(1.08);
 }
 
-/* Desplegables, emoticonos y menciones del editor */
+/* Botones de Previsualizar / Enviar en el editor completo */
+form[name="post"] input.button1,
+form[name="post"] input.button2,
+#posting input.button1,
+#posting input.button2 {
+    background: var(--grd) !important;
+    color: #fafafa !important;
+    border: var(--brd) !important;
+    border-radius: var(--brd-r-2) !important;
+    text-shadow: none !important;
+    cursor: pointer;
+}
+
+/* Desplegables, emoticonos y menciones */
 .sceditor-dropdown {
     background: var(--bckg-3) !important;
     border: var(--brd) !important;
     color: var(--acc-1) !important;
     border-radius: var(--brd-r-2) !important;
 }
+
 div.sceditor-dropdown a,
 div.sceditor-dropdown a:link {
     color: var(--acc-1) !important;
@@ -399,11 +433,13 @@ div.sceditor-dropdown a:link {
     font-size: .7rem;
     font-family: var(--fnt-text);
 }
+
 div.sceditor-dropdown a:hover,
 div.sceditor-dropdown a:hover:link {
     background: var(--grd) !important;
     color: #fafafa !important;
 }
+
 div.sceditor-dropdown label {
     color: var(--acc-1);
     text-transform: uppercase;
@@ -411,6 +447,7 @@ div.sceditor-dropdown label {
     font-weight: 800;
     font-style: italic;
 }
+
 div.sceditor-dropdown input:focus,
 div.sceditor-dropdown textarea:focus {
     background: var(--bckg-2);
@@ -421,10 +458,12 @@ div.sceditor-dropdown textarea:focus {
     text-transform: uppercase;
     font-weight: 800;
 }
+
 div.sceditor-dropdown .button:hover {
     background: var(--bckg-2);
     color: var(--acc-1);
 }
+
 body#sce_smilies_body {
     background: var(--bckg-2) !important;
     width: fit-content;
@@ -446,13 +485,15 @@ p.sceditor-mention-user {
     font-weight: 700;
     transition: background .18s ease, color .18s ease;
 }
+
 .sceditor-mention-user img {
-    background: var(--bckg-2);
+    background: var(--bck-2);
     border: var(--brd);
     border-radius: var(--brd-r-2);
     height: 25px;
     width: 25px;
 }
+
 .sceditor-mention-user:hover {
     background: var(--grd);
     color: #fafafa;
