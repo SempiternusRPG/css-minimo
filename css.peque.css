@@ -445,7 +445,7 @@ form[name="post"] .sceditor-toolbar,
     gap: 6px;
 }
 .sceditor-group {
-    display: inline-flex !important;
+    display: inline-flex;
     align-items: center;
     gap: 3px;
     margin: 0 !important;
@@ -453,6 +453,10 @@ form[name="post"] .sceditor-toolbar,
     background: transparent !important;
     border: 0 !important;
     border-right: 1px solid hsl(from var(--ctext) h s l / .1) !important;
+}
+.sceditor-group[style*="display: none"],
+.sceditor-group[style*="display:none"] {
+    display: none !important;
 }
 .sceditor-group:last-child {
     padding-right: 0 !important;
@@ -485,9 +489,10 @@ form[name="post"] .sceditor-toolbar,
 }
 /* Íconos por sprite nativo (<div>) */
 .sceditor-container .sceditor-button > div {
-    display: block !important;
+display: block !important;
     width: 16px !important;
     height: 16px !important;
+    flex-shrink: 0 !important;
     margin: 0 !important;
     text-indent: -9999px !important;
     filter: invert(.85) sepia(.2) hue-rotate(90deg);
