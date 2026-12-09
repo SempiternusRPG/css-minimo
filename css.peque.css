@@ -254,29 +254,61 @@ div#page-footer .navbar { width: 1150px; margin: 50px auto 0; position: relative
 /* =========================================
    4. EDITOR DE TEXTO (SCEDITOR) Y RESPUESTA RÁPIDA
    ========================================= */
-.sceditor-container.ltr.sourceMode { width: 99.5% !important; background: var(--bckg-2); border: var(--brd) !important; color: var(--ctext); border-radius: var(--brd-r); overflow: hidden; }
-.sceditor-toolbar { padding: 20px 60px !important; background: var(--bckg-1) !important; border-bottom: var(--brd) !important; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; }
-.sceditor-group { background: transparent !important; border-bottom: 0px !important; }
-.sceditor-container .sceditor-button {
+.sceditor-container.ltr.sourceMode {
+    width: 99.5% !important;
+    background: var(--bckg-2);
+    border: var(--brd) !important;
+    color: var(--ctext);
+    border-radius: var(--brd-r);
+    overflow: hidden;
+}
+.sceditor-toolbar {
+    padding: 20px 60px !important;
+    background: var(--bckg-1) !important;
+    border-bottom: var(--brd) !important;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    text-indent: 0px;
-    color: var(--acc-1);
-    margin: 0px 2px;
+}
+.sceditor-group {
+    background: transparent !important;
+    border-bottom: 0px !important;
+}
+.sceditor-container .sceditor-button {
     border: var(--brd) !important;
     background: var(--bckg-2) !important;
+    margin: 0px 2px;
     padding: 5px;
     border-radius: 8px;
 }
-.sceditor-button.active, .sceditor-button:active, .sceditor-button:hover { box-shadow: none !important; background: var(--grd) !important; color: var(--bckg-1) !important; }
-.sceditor-container .sceditor-button > i { color: var(--acc-1) !important; text-shadow: var(--txsh); font-size: .78rem !important; }
-.sceditor-group i { display: block; font-size: .6rem; transition: .2s all ease-in; }
-.sceditor-group > a:hover i { color: #fafafa !important; text-shadow: none; }
-.sceditor-container iframe, .sceditor-container textarea { background: var(--bckg-2) !important; color: var(--ctext) !important; font-family: var(--fnt-text) !important; }
+.sceditor-button.active, .sceditor-button:active, .sceditor-button:hover {
+    box-shadow: none !important;
+    background: var(--grd) !important;
+    color: var(--bckg-1) !important;
+}
+.sceditor-group i {
+    display: block;
+    font-size: .6rem;
+    transition: .2s all ease-in;
+}
+.sceditor-group > a:hover i {
+    color: #fafafa !important;
+    text-shadow: none;
+}
+.sceditor-container iframe, .sceditor-container textarea {
+    background: var(--bckg-2) !important;
+    color: var(--ctext) !important;
+    font-family: var(--fnt-text) !important;
+}
 
 /* Desplegables, emoticonos y menciones del editor */
-.sceditor-dropdown { background: var(--bckg-3) !important; border: var(--brd) !important; color: var(--acc-1) !important; border-radius: var(--brd-r-2) !important; }
+.sceditor-dropdown {
+    background: var(--bckg-3) !important;
+    border: var(--brd) !important;
+    color: var(--acc-1) !important;
+    border-radius: var(--brd-r-2) !important;
+}
 div.sceditor-dropdown a, div.sceditor-dropdown a:link {
     color: var(--acc-1) !important;
     background: var(--bckg-2);
@@ -287,24 +319,96 @@ div.sceditor-dropdown a, div.sceditor-dropdown a:link {
     font-size: .7rem;
     font-family: var(--fnt-text);
 }
-div.sceditor-dropdown a:hover, div.sceditor-dropdown a:hover:link { background: var(--grd) !important; color: #fafafa !important; }
-div.sceditor-dropdown label { color: var(--acc-1); text-transform: uppercase; font-size: .7rem; font-weight: 800; font-style: italic; }
-div.sceditor-dropdown input:focus, div.sceditor-dropdown textarea:focus { background: var(--bckg-2); color: var(--acc-1); font-family: var(--fnt-text); font-size: .75rem; letter-spacing: 1px; text-transform: uppercase; font-weight: 800; }
-div.sceditor-dropdown .button:hover { background: var(--bckg-2); color: var(--acc-1); }
-body#sce_smilies_body { background: var(--bckg-2) !important; width: fit-content; min-width: fit-content; height: fit-content; }
+div.sceditor-dropdown a:hover, div.sceditor-dropdown a:hover:link {
+    background: var(--grd) !important;
+    color: #fafafa !important;
+}
+div.sceditor-dropdown label {
+    color: var(--acc-1);
+    text-transform: uppercase;
+    font-size: .7rem;
+    font-weight: 800;
+    font-style: italic;
+}
+div.sceditor-dropdown input:focus, div.sceditor-dropdown textarea:focus {
+    background: var(--bckg-2);
+    color: var(--acc-1);
+    font-family: var(--fnt-text);
+    font-size: .75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 800;
+}
+div.sceditor-dropdown .button:hover {
+    background: var(--bckg-2);
+    color: var(--acc-1);
+}
+body#sce_smilies_body {
+    background: var(--bckg-2) !important;
+    width: fit-content;
+    min-width: fit-content;
+    height: fit-content;
+}
 
-p.sceditor-mention-user { padding: 5px 5px 5px 0; margin-bottom: 5px; border: var(--brd); border-radius: var(--brd-r-2); background: var(--bckg-2); display: flex; align-items: center; font-size: .72rem; font-family: var(--fnt-text); font-weight: 700; }
-.sceditor-mention-user img { background: var(--bck-2); border: var(--brd); border-radius: var(--brd-r-2); height: 25px; width: 25px; }
-.sceditor-mention-user:hover { background: var(--grd); color: #fafafa; }
+p.sceditor-mention-user {
+    padding: 5px 5px 5px 0;
+    margin-bottom: 5px;
+    border: var(--brd);
+    border-radius: var(--brd-r-2);
+    background: var(--bckg-2);
+    display: flex;
+    align-items: center;
+    font-size: .72rem;
+    font-family: var(--fnt-text);
+    font-weight: 700;
+}
+.sceditor-mention-user img {
+    background: var(--bck-2);
+    border: var(--brd);
+    border-radius: var(--brd-r-2);
+    height: 25px;
+    width: 25px;
+}
+.sceditor-mention-user:hover {
+    background: var(--grd);
+    color: #fafafa;
+}
 
 /* Cajón de respuesta rápida */
-.cajon-respuesta { border: var(--brd); background: var(--bckg-1); border-radius: var(--brd-r); }
-.cajon-respuesta form#quick_reply { padding: 10px; }
-.cajon-respuesta form#quick_reply #textarea_content { width: 100% !important; margin: 0 40px; }
-.cajon-respuesta form#quick_reply #textarea_content textarea { width: 99% !important; box-sizing: border-box; padding: 10px; min-height: 250px; font-size: .85rem; color: var(--clr-txt); background: var(--bckg-2); }
-.cajon-respuesta form#quick_reply > div:nth-child(2) { background: var(--bckg-3); margin: 10px -10px -10px; display: flex; align-items: center; justify-content: center; border-top: var(--brd); height: fit-content; padding: 10px; }
-.cajon-respuesta > br { display: none; }
-
+.cajon-respuesta {
+    border: var(--brd);
+    background: var(--bckg-1);
+    border-radius: var(--brd-r);
+}
+.cajon-respuesta form#quick_reply {
+    padding: 10px;
+}
+.cajon-respuesta form#quick_reply #textarea_content {
+    width: 100% !important;
+    margin: 0 40px;
+}
+.cajon-respuesta form#quick_reply #textarea_content textarea {
+    width: 99% !important;
+    box-sizing: border-box;
+    padding: 10px;
+    min-height: 250px;
+    font-size: .85rem;
+    color: var(--clr-txt);
+    background: var(--bckg-2);
+}
+.cajon-respuesta form#quick_reply > div:nth-child(2) {
+    background: var(--bckg-3);
+    margin: 10px -10px -10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-top: var(--brd);
+    height: fit-content;
+    padding: 10px;
+}
+.cajon-respuesta > br {
+    display: none;
+}
 /* =========================================
    5. CITAS (QUOTE), CÓDIGO (CODE), SPOILER Y HIDE
    ========================================= */
