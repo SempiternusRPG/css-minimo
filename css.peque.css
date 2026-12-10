@@ -341,7 +341,7 @@ table.table1 tbody tr td { font-size: .72rem !important; color: var(--color-text
 table#memberlist tr { display: grid; gap: 5px; grid-template-columns: 40px auto 160px 80px 150px 60px 250px 50px; }
 table#memberlist thead th, table#memberlist td { display: flex; align-items: center; justify-content: center; font-size: .72rem; }
 table#memberlist tbody { display: grid; gap: 5px; }
-table#memberlist tbody td:nth-child(4), table#memberlist tbody td:nth-child(6) { font-family: 'Gabriel'; font-size: .76rem; color: var(--acc-1); font-weight: 700; }
+table#memberlist tbody td:nth-child(4), table#memberlist tbody td:nth-child(6) { font-size: .76rem; color: var(--acc-1); font-weight: 700; }
 table#memberlist tbody td:nth-child(2), table#memberlist tbody td:nth-child(7) { padding: 15px 10px; }
 
 /* Paneles secundarios, confirmación y buscador de usuarios */
