@@ -301,14 +301,19 @@ fieldset.submit-buttons { padding: 10px 0; background: none; margin: 14px 0 20px
 #cp-main .panel .inner .right-box { border: var(--brd); display: block; width: 100%; float: none; padding: 6px 16px; box-sizing: border-box; margin: 0 0 8px 0; border-radius: var(--brd-r-2); background: color-mix(in srgb, var(--bckg-2) 86%, transparent); backdrop-filter: blur(8px); text-transform: uppercase; font-size: .64rem; font-weight: 800; letter-spacing: .6px; text-shadow: none; }
 #cp-main .panel .inner .right-box a { font-weight: 800; font-size: .68rem; }
 
-/* Selectores (radio y checkboxes) limpios y a juego */
-#cp-main input[type="checkbox"], form#ucp input[type="radio"] { appearance: none; -webkit-appearance: none; margin: 0; border: 1.5px solid color-mix(in srgb, var(--ctext, #fff) 35%, transparent); background: color-mix(in srgb, var(--bckg-1) 85%, transparent); display: inline-grid; place-content: center; cursor: pointer; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
-body.day #cp-main input[type="checkbox"], body.day form#ucp input[type="radio"] { border-color: rgba(0, 0, 0, .25); }
-#cp-main input[type="checkbox"] { width: 15px; height: 15px; min-width: 15px; border-radius: 4px; padding: 0 !important; }
+/* Números legibles en tablas del UCP sin pisar #memberlist */
+#cp-main table.table1 tbody td { font-family: 'Inter', var(--fnt-text), sans-serif !important; font-variant-numeric: tabular-nums; font-weight: 700; letter-spacing: .2px; }
+#cp-main table.table1 tbody td.posts { font-weight: 700; }
+
+/* Selectores (checkbox y radio) cómodos, nítidos y a juego */
+#cp-main input[type="checkbox"], form#ucp input[type="radio"] { appearance: none; -webkit-appearance: none; margin: 0; border: 1.5px solid color-mix(in srgb, var(--acc-1) 42%, var(--brd-c)); background: color-mix(in srgb, var(--bckg-1) 88%, transparent); display: inline-grid; place-content: center; cursor: pointer; transition: border-color .16s ease, background .16s ease, transform .16s ease; }
+body.day #cp-main input[type="checkbox"], body.day form#ucp input[type="radio"] { border-color: color-mix(in srgb, var(--acc-1) 50%, rgba(0, 0, 0, .25)); }
+#cp-main input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; border-radius: 5px; padding: 0 !important; }
+#cp-main input[type="checkbox"]:hover, form#ucp input[type="radio"]:hover { border-color: var(--acc-1); background: color-mix(in srgb, var(--acc-1) 12%, var(--bckg-1)); }
 #cp-main input[type="checkbox"]:checked { border-color: var(--acc-1); background: var(--grd); }
-#cp-main input[type="checkbox"]:checked::before { content: "\2713"; color: #fafafa; font-size: .65rem; font-weight: 900; line-height: 1; }
-form#ucp input[type="radio"] { width: 15px; height: 15px; min-width: 15px; border-radius: 50%; }
-form#ucp input[type="radio"]::before { content: ""; width: 7px; height: 7px; border-radius: 50%; transform: scale(0); background: #fafafa; transition: transform .16s ease; }
+#cp-main input[type="checkbox"]:checked::before { content: "\2713"; color: #fafafa; font-size: .72rem; font-weight: 900; line-height: 1; }
+form#ucp input[type="radio"] { width: 17px; height: 17px; min-width: 17px; border-radius: 50%; }
+form#ucp input[type="radio"]::before { content: ""; width: 8px; height: 8px; border-radius: 50%; transform: scale(0); background: #fafafa; transition: transform .15s ease; }
 form#ucp input[type="radio"]:checked { border-color: var(--accent); background: var(--grd); }
 form#ucp input[type="radio"]:checked::before { transform: scale(1); }
 form#ucp fieldset dd > label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; padding: 4px 10px 4px 7px; border-radius: 999px; background: color-mix(in srgb, var(--bckg-1) 65%, transparent); border: 1px solid rgba(255, 255, 255, .06); font-family: 'Inter', sans-serif; font-size: .72rem; font-weight: 500; color: var(--ctext, var(--color-text)); transition: border-color .18s ease, background .18s ease; }
@@ -352,7 +357,8 @@ form#ucp fieldset[style*="display:grid"] dl:before, dl.muestraunapequeñaimagene
 form#ucp fieldset[style*="display:grid"] dl dt, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. dt { width: 100% !important; max-width: none !important; box-sizing: border-box; text-align: center; padding: 10px 14px !important; border-bottom: var(--brd); background: color-mix(in srgb, var(--bckg-1) 82%, transparent); }
 form#ucp fieldset[style*="display:grid"] dl dd, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. dd { width: 100% !important; flex: none !important; align-items: center !important; justify-content: center !important; padding: 16px 14px !important; gap: 8px !important; }
 form#ucp fieldset[style*="display:grid"] dl dd img, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. dd img { width: auto !important; max-width: 250px !important; height: auto !important; max-height: 400px !important; object-fit: contain; border: var(--brd); border-radius: var(--brd-r-2); margin-top: 4px; }
-form#ucp fieldset[style*="display:grid"] dl san, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. san, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. span { display: inline-block; border: var(--brd); border-radius: 999px; text-align: center; padding: 4px 12px; text-transform: uppercase; letter-spacing: .7px; font-size: .62rem; font-weight: 800; text-shadow: none; color: var(--accent); background: color-mix(in srgb, var(--bckg-1) 86%, transparent); }/* =========================================
+form#ucp fieldset[style*="display:grid"] dl san, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. san, dl.muestraunapequeñaimagenentusmensajes\.sólopuedemostrarseunaimagenalavez\,suanchuranopuedesuperar250píxeles\,sualtura400\,yeltamañodelficheronomásde64kb\. span { display: inline-block; border: var(--brd); border-radius: 999px; text-align: center; padding: 4px 12px; text-transform: uppercase; letter-spacing: .7px; font-size: .62rem; font-weight: 800; text-shadow: none; color: var(--accent); background: color-mix(in srgb, var(--bckg-1) 86%, transparent); }
+
 /* =========================================
 7. TABLAS DE MIEMBROS, MODALES Y BÚSQUEDA
    ========================================= */
