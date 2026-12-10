@@ -301,7 +301,7 @@ fieldset.submit-buttons { padding: 8px 0; background: none; margin: 12px 0 18px;
 #cp-main .panel .inner .right-box a { font-weight: 800; font-size: .66rem; }
 
 /* Tablas del UCP con bordes suaves tipo perfil (sin gradiente gr1/gr2 en botones/controles) */
-#cp-main table.table1 thead th, #cp-main table.table1 td { background: color-mix(in srgb, var(--bckg-2) 86%, transparent); backdrop-filter: blur(8px); border: var(--brd); border-radius: var(--brd-r-2); text-align: center !important; text-shadow: none; box-sizing: border-box; }
+#cp-main table.table1 thead th, #cp-main table.table1 td { background: var(--bckg-2); border: var(--brd); border-radius: 5px; text-align: center !important; text-shadow: var(--txsh); box-sizing: border-box; }
 #cp-main table.table1 thead tr { margin-bottom: 5px; }
 #cp-main table.table1 thead th { font-family: 'Inter', var(--fnt-text), sans-serif; font-size: .62rem; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; background: color-mix(in srgb, var(--bckg-1) 88%, transparent); color: var(--accent); padding: 8px 10px; }
 #cp-main table.table1 tbody td { font-family: 'Inter', var(--fnt-text), sans-serif; font-size: .7rem; font-weight: 600; line-height: 1.3; color: var(--ctext, var(--color-text)); padding: 8px 10px; transition: border-color .18s ease, background .18s ease; }
