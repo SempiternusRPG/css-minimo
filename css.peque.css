@@ -308,7 +308,7 @@ fieldset.submit-buttons { padding: 8px 0; background: none; margin: 12px 0 18px;
 #cp-main table.table1 tbody tr:hover td { border-color: color-mix(in srgb, var(--accent) 45%, var(--brd-c)); background: color-mix(in srgb, var(--bckg-2) 94%, transparent); }
 
 /* Sin fuente Gabriel en columnas 4 y 6 de memberlist */
-table#memberlist tbody td:nth-child(4), table#memberlist tbody td:nth-child(6) { font-family: 'Inter', var(--fnt-text), sans-serif; font-size: .72rem; color: var(--acc-1); font-weight: 700; }
+table#memberlist tbody td:nth-child(4), table#memberlist tbody td:nth-child(6) { font-family: var(--fnt-text), sans-serif; font-size: .72rem; color: var(--acc-1); font-weight: 700; }
 
 /* Checkboxes y radios cómodos, limpios y sin gradiente gr1/gr2 */
 #cp-main input[type="checkbox"], form#ucp input[type="radio"] { appearance: none; -webkit-appearance: none; margin: 0; border: 1.5px solid color-mix(in srgb, var(--acc-1) 50%, var(--brd-c)); background: var(--bckg-1); display: inline-grid; place-content: center; cursor: pointer; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
